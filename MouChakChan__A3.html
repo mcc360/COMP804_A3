@@ -1,0 +1,455 @@
+<!doctype html>
+<head>
+  <meta charset="utf-8" />
+  <title>COMP804 - Assignment 3</title>
+
+  <!-- Task 1: Use CSS to display information-->
+  <style>
+
+    header{
+      background-color: lightblue;  /* background colour */
+      border: 3px solid black;      /* border */
+      font-family: Arial, sans-serif; /* font style */
+      text-align: center;             /* alignment */
+      padding: 20px;                  /* spacing inside */
+      border-radius: 20px;            /* rounded corners */
+    }
+
+    h1 {color: blue;                /* text colour */
+        margin: 1;
+        font-size: 1.8rem;            /* font size */
+    }
+    h2 {
+        color: #50187e;              /* text colour */
+        margin: 1;
+        font-size: 1.4rem;            /* font size */      
+    }
+    h3 {
+        color: #353041;             /* text colour */
+        margin: 1;
+        font-size: 1.0rem;              /* font size */
+    }
+
+    main{ max-width:1100px; margin: 0 auto; } /*keep content in a readable width*/
+
+    section{ margin-top: 28px; padding: 15px; border-radius: 10px; background: #fff; border:1px solid #ddd; } /*stylish purpose for other task*/
+
+    h3.section_title{margin: 0 0 15px 0; color: blue; font-size: 1.1rem; border-bottom: 2px dashed white;padding-bottom: 8px;}
+
+    /*Task 2: Use CSS to style a table*/
+    .keydates_table{
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.95rem; 
+      color: #333;
+    }
+    .keydates_table th {
+      background-color: #002664; 
+      color: white;
+      padding: 10px;
+      text-align: left;
+    }
+    .keydates_table td {
+      padding: 10px;
+      vertical-align: top;
+      line-height: 1.4; /* spacing between lines */
+    }
+    .keydates_table tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+    .keydates_table tbody tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .census_row {
+      background-color: #f2f2f2; /* For particular row in the table */
+      font-weight: bold;
+    }
+    .census_row td:first_child strong { /*for the word "census*/
+      font-weight: bold; 
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      color: #002a5c;
+    }
+    .keydates_table ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .keydates_table a {
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .keydates_table a:hover {
+      text-decoration: underline;
+    }
+
+    /*Task 3:  HTML & CSS*/
+    .webattacks_table{
+      width:100%;
+      border-collapse: collapse;
+      font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+      font-size: 1.0rem;
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+    .webattacks_table th, .webattacks_table td{
+      border: 2px solid grey;
+      padding: 10px;
+      vertical-align: top;
+    }
+    .webattacks_table th{
+      background: white;
+      color: yellowgreen;
+      font-size: 1rem;
+      text-align: left;
+    }
+    .webattacks_image{
+      display:block;
+      margin-top:6px;
+      max-width:230px; 
+      width:100%;
+      height:auto;
+      border-radius:6px;
+      border:1px solid whitesmoke;
+    }
+
+    /* Task 4: Javascript with button */
+    .btn_row{ display:flex; gap:12px; align-items:center; }
+    .animal_btn{
+      padding:8px 14px;
+      border-radius: 8px;
+      border:2px solid palegreen;
+      background:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .animal_btn.selected{
+      background-color: yellow;
+      color: white;
+      box-shadow: 0 6px 18px rgba(11,116,222,0.18);
+      border-color: darkgoldenrod;
+    }
+    .text_field{ display:block; margin-top:10px; padding:8px 10px; width:100%; max-width:400px; }
+    .message_area{ margin-top:10px; font-weight:600; }
+    .image_area_img{ max-width:320px; height:auto; margin-top:10px; border-radius:8px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Task 1 -->
+  <header>
+    <h1>1015199 - Mou Chak Chan</h1> <!-- Task1: student number and full name -->
+    <h2>COMP804 - Web Security </h2> <!-- subject code and suject title-->
+    <h2>Assignment 3, due on 18 August 2025 </h2> <!-- assignment number and assigment due date -->
+</header>
+
+  <main>
+
+    <!-- Task 2-->
+    <section id="task2">
+      <h3 class="section_title">Task 2 — Key Dates (styled table)</h3>
+      <table class="keydates_table" aria-label="Key dates">
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>First day to enrol for re-enrolling (continuing students)</td>
+            <td>18 Nov 2024</td>
+          </tr>
+          <tr>
+            <td>First day to enrol for new students (commencing students)</td>
+            <td>02 Dec 2024</td>
+          </tr>
+          <tr>
+            <td>Orientation for new students (Sydney)</td>
+            <td>03 Feb 2025</td>
+          </tr>
+          <tr>
+            <td>Orientation for new students (Wollongong)</td>
+            <td>04 Feb 2025</td>
+          </tr>
+          <tr>
+            <td>Orientation for new students (Online)</td>
+            <td>05 Feb 2025</td>
+          </tr>
+          <tr>
+            <td>Lectures commence</td>
+            <td>10 Feb - 18 Apr 2025</td>
+          </tr>
+          <tr>
+            <td>Last day to enrol / add subjects yourself</td>
+            <td>21 Feb 2025</td>
+          </tr>
+          <tr class="census-row">
+            <td>
+                <strong>CENSUS DATE</strong>
+                <br>
+                <br>
+                <ul>
+                    <li>Fees due</li>
+                    <li>Last day to withdraw from subject/s without paying for them</li>
+                    <li>HECS / FEE HELP debt reporting date</li>
+                    <li>Last day to change HECS / FEE HELP billing option</li>
+                </ul>
+                <br>
+                <a href="https://uowedu.service-now.com/askuow?id=kb_article_view&sysparm_article=KB0012659" target="_blank">Learn more about Census date »</a>
+            </td>
+            <td>03 Mar 2025</td>      
+            <tr>
+                <td>Student Services and Amenities Fees due</td>
+                <td>04 Mar 2025</td>
+            </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Task 3 -->
+    <section id="task3">
+      <h3 class="section_title">Task 3 — HTML & CSS</h3>
+      <p>As required by the  task, The table below lists 10 kinds of web attacks, followed by specifications: two columns with headings, 10 rows of data and 1 header row, and specific information on each row and column </p>
+      <p>Below are ten common attacks, based on the Darktrace list (https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks)</p>
+      <table class="webattacks_table" aria-label="Web attacks">
+        <thead>
+          <tr>
+            <th style="width:220px">Name</th>
+            <th>Web Attacks</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- 3.1: Malware -->
+          <tr>
+            <td>
+              <strong>Malware</strong>
+              <img src="https://www.csoonline.com/wp-content/uploads/2024/04/security_risk_assessment_analysis_vulnerability_danger_thinkstock_902893076-100750007-orig.jpg?resize=1024%2C683&quality=50&strip=all" alt="Malware" class="webattacks_image" width="220">
+              <p>Source: https://www.csoonline.com/article/548570/security-your-quick-guide-to-malware-types.html</p>
+            </td>
+            <td>
+              Malware, short for malicious software, is intentionally designed to cause harm or disruptions to a computer, server, or network. Malware includes a variety of harmful software types such as viruses, worms, Trojans, and ransomware. Malware attacks are common as they can infiltrate systems, steal data, disrupt operations, or serve as a payload for other attacks.
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.2: Phishing -->
+          <tr>
+            <td>
+              <strong>Phishing</strong>
+              <img src="https://vipre.com/wp-content/uploads/2022/11/spear-phishing-1024x747.jpeg" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://vipre.com/glossary-terms/what-is-spear-phishing/</p>
+            </td>
+            <td>
+              Phishing is a deceptive attack where cybercriminals impersonate legitimate entities (often via email or websites) to trick individuals into revealing sensitive information like usernames, passwords, or financial details. Phishing is prevalent and ranks high among common cyber-attacks due to its effectiveness and widespread use.
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.3 Spoofing -->
+          <tr>
+            <td>
+              <strong>Spoofing</strong>
+              <img src="https://www.avg.com/hs-fs/hubfs/Blog_Content/Avg/Signal/AVG%20Signal%20Images/What_is_Spoofing_and_How_to_protect_against_it_Signal/AVG-Spoofing-01.png?width=1320&name=AVG-Spoofing-01.png" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.avg.com/en/signal/what-is-spoofing/</p>
+            </td>
+            <td>
+              Spoofing involves disguising communication or information to appear as if it’s from a trustworthy source. Spoofing techniques can include domain, IP, or email spoofing, and they are used by attackers to deceive recipients into thinking an email, website, or message is legitimate, increasing the risk of falling for scams or attacks.
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.4 Denial of Service (DoS) and Distributed Denial of Service (DDoS) Attacks -->
+          <tr>
+            <td>
+              <strong>Denial of Service (DoS) and Distributed Denial of Service (DDoS) Attacks</strong>
+              <img src="https://cf-assets.www.cloudflare.com/slt3lc6tev37/7xwaGxGINeyxavVbrXO6M1/24f139faac6094044adaa84c82394962/ddos_attack_traffic_metaphor.png" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.cloudflare.com/en-gb/learning/ddos/what-is-a-ddos-attack/</p>
+            </td>
+            <td>
+              A denial-of-service (DoS) attack floods a server with traffic, making a website or resource unavailable. A distributed denial-of-service (DDoS) attack is a DoS attack that uses multiple computers or machines to flood a targeted resource. Both types of attacks overload a server or web application with the goal of interrupting services. 
+              <div><a href="https://www.fortinet.com/resources/cyberglossary/dos-vs-ddos" target="_blank" rel="noopener">More info — fortinet</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.5: Insider Threats -->
+          <tr>
+            <td>
+              <strong>Insider Threats</strong>
+              <img src="https://lh7-us.googleusercontent.com/RrPom7x4VvSHQl7aeyT4N2XcFciEh_1fb6R-0xkPksEJq2Wu7vZZGbrPQ97cNpcDlBx4vk4P6K5OZTf8wT2CPT28YMA_n0r9qyLcCtKkUFgO5VRdhlOPwqsBsbRpqN499P0vCGIVTjdOCYCkaOPdUk0" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://blog.usecure.io/how-insider-threats-work-and-ways-to-safeguard-your-business-from-them</p>
+            </td>
+            <td>
+              Insider threats involve individuals, within an organization who misuse their access or privileges to harm the organization. These individuals may include employees, contractors, or partners of an organization.
+              Insider threats may also be unintentional or intentional. Unintentional threats may involve an insider accidentally leaking sensitive information by sending emails to a mistyped email address or falling for phishing emails. On the other hand, intentional threats are when the insider acts to harm an organization for personal gain, or to act on a personal grievance.
+
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.6: Man-in-the-Middle (MiTM) Attacks -->
+          <tr>
+            <td>
+              <strong>Man-in-the-Middle (MiTM) Attacks</strong>
+              <img src="https://www.imperva.com/learn/wp-content/uploads/sites/13/2017/09/man-in-the-middle-mitm-attack.png" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.imperva.com/learn/application-security/man-in-the-middle-attack-mitm/</p>
+            </td>
+            <td>
+              A man in the middle (MITM) attack is a general term for when a perpetrator positions himself in a conversation between a user and an application—either to eavesdrop or to impersonate one of the parties, making it appear as if a normal exchange of information is underway.
+              The goal of an attack is to steal personal information, such as login credentials, account details and credit card numbers. Targets are typically the users of financial applications, SaaS businesses, e-commerce sites and other websites where logging in is required.
+              <div><a href="https://www.imperva.com/learn/application-security/man-in-the-middle-attack-mitm/" target="_blank" rel="noopener">More info — Imperva</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.7: Code Injection Attacks -->
+          <tr>
+            <td>
+              <strong>Code Injection Attacks</strong>
+              <img src="https://cdn.invicti.com/app/uploads/2022/06/28121105/code-injection-768x403.webp" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.invicti.com/blog/web-security/code-injection/</p>
+            </td>
+            <td>
+              Code Injection is the general term for attack types which consist of injecting code that is then interpreted/executed by the application. This type of attack exploits poor handling of untrusted data. These types of attacks are usually made possible due to a lack of proper input/output data validation
+              <div><a href="https://owasp.org/www-community/attacks/Code_Injection" target="_blank" rel="noopener">More info — Owasp</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.8: Supply Chain Attacks -->
+          <tr>
+            <td>
+              <strong>Supply Chain Attacks</strong>
+              <img src="https://www.enisa.europa.eu/sites/default/files/styles/large/public/news_images/IncidentReporting-PR_423x300mm_01.png?itok=TPwbB0gX" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.enisa.europa.eu/news/enisa-news/understanding-the-increase-in-supply-chain-security-attacks</p>
+            </td>
+            <td>
+              Supply chain attacks target an organization’s vendors or partners to compromise their products or services. Attackers infiltrate the supply chain, injecting malware or vulnerabilities into trusted software or hardware, affecting downstream users. They are common due to the widespread reliance on third-party vendors.
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.9: DNS Tunneling -->
+          <tr>
+            <td>
+              <strong>DNS Tunneling</strong>
+              <img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2023/10/word-image-130578-1.png" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://unit42.paloaltonetworks.com/dns-tunneling-in-the-wild/</p>
+            </td>
+            <td>
+              DNS tunneling is a technique used by attackers to bypass network security by encapsulating non-DNS traffic within DNS packets. It can be challenging to detect and is often used to establish a covert channel for communication or for data exfiltration.
+              <div><a href="https://www.darktrace.com/cyber-ai-glossary/10-most-common-types-of-cyber-attacks" target="_blank" rel="noopener">More info — Darktrace</a></div>
+            </td>
+          </tr>
+
+          <!-- 3.10: Brute-force Attacks -->
+          <tr>
+            <td>
+              <strong>Brute-force Attacks</strong>
+              <img src="https://www.strongdm.com/hubfs/brute-force-attack.jpg" alt="XSS" class="webattacks_image" width="220">
+              <p>Source: https://www.strongdm.com/blog/brute-force-attack</p>
+            </td>
+            <td>
+              A brute force attack is a hacking method that uses trial and error to crack passwords, login credentials, and encryption keys. It is a simple yet reliable tactic for gaining unauthorized access to individual accounts and organizations’ systems and networks. The hacker tries multiple usernames and passwords, often using a computer to test a wide range of combinations, until they find the correct login information.
+              <div><a href="https://www.fortinet.com/uk/resources/cyberglossary/brute-force-attack#:~:text=A%20brute%20force%20attack%20is,and%20organizations'%20systems%20and%20networks." target="_blank" rel="noopener">More info — Fortinet </a></div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+      <p><small>Link and references are shown in the description.</small></p>
+    </section>
+
+    <!-- Task 4 -->
+    <section id="task4">
+      <h3 class="section_title">Task 4 — JavaScript with button </h3>
+
+      <div class="btn_row" role="group" aria-label="Animal buttons">
+        <button id="btn_cat" class="animal_btn">Cat</button>
+        <button id="btn_dog" class="animal_btn">Dog</button>
+        <button id="btn_frog" class="animal_btn">Frog</button>
+      </div>
+
+      <input id="textfield" class="text_field" type="text" placeholder="Action text will appear here" readonly />
+
+      <div id="messageArea" class="message_area" aria-live="polite"></div>
+
+      <div id="imageArea" class="image_area"></div>
+
+      <script>
+
+        const buttons = {
+          cat: document.getElementById('btn_cat'),
+          dog: document.getElementById('btn_dog'),
+          frog: document.getElementById('btn_frog')
+        };
+        const textField = document.getElementById('textfield');
+        const messageArea = document.getElementById('messageArea');
+        const imageArea = document.getElementById('imageArea');
+
+        const animals = {
+          cat: {
+            messageField: 'User clicks Cat',
+            messageArea: 'Cat is clicked',
+            imageSrc: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/250px-Cat_November_2010-1a.jpg',
+            imageAlt: 'Cat'
+          },
+          dog: {
+            messageField: 'User clicks Dog',
+            messageArea: 'Dog is clicked',
+            imageSrc: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/BlkStdSchnauzer2.jpg',
+            imageAlt: 'Dog'
+          },
+          frog: {
+            messageField: 'User clicks Frog',
+            messageArea: 'Frog is clicked',
+            imageSrc: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bombina_bombina_1_%28Marek_Szczepanek%29_tight_crop.jpg/250px-Bombina_bombina_1_%28Marek_Szczepanek%29_tight_crop.jpg',
+            imageAlt: 'Frog'
+          }
+        };
+
+        function clearSelected() {
+          Object.values(buttons).forEach(b => b.classList.remove('selected'));
+        }
+
+        function clearDisplay() {
+          textField.value = '';
+          messageArea.textContent = '';
+          imageArea.innerHTML = '';
+        }
+
+        function makeHandler(key) {
+          return function () {
+            clearSelected();
+            clearDisplay();
+            buttons[key].classList.add('selected');
+            textField.value = animals[key].messageField;
+            messageArea.textContent = animals[key].messageArea;
+            const img = document.createElement('img');
+            img.src = animals[key].imageSrc; 
+            img.alt = animals[key].imageAlt;
+            img.onload = () => {};
+            img.onerror = () => {
+              img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="100%" height="100%" fill="#eee"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#333">Image not found</text></svg>'
+              );
+            };
+            imageArea.appendChild(img);
+          };
+        }
+
+        buttons.cat.addEventListener('click', makeHandler('cat'));
+        buttons.dog.addEventListener('click', makeHandler('dog'));
+        buttons.frog.addEventListener('click', makeHandler('frog'));
+      </script>
+      <p><small>Image sources: Wikipedia </small></p>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;margin-top:28px;color:#666;font-size:0.9rem">
+  </footer>
+</body>
+</html>
